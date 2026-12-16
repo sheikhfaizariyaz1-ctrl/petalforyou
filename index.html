@@ -1125,7 +1125,13 @@
     .week-num { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold-light); padding-top: 2px; }
 
     /* Plans & FAQ */
-    .billing-wrap {
+    .plans-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .billing-wrap, .currency-wrap {
       display: inline-flex;
       align-items: center;
       background: #FFFFFF;
@@ -1133,17 +1139,19 @@
       border-radius: 999px;
       padding: 4px;
     }
-    .bill-btn {
+    .bill-btn, .curr-btn {
       border: none;
       background: transparent;
-      padding: 8px 16px;
+      padding: 8px 14px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--ink-body);
       cursor: pointer;
+      transition: all var(--ease);
     }
-    .bill-btn.active { background: var(--brand); color: #FFFFFF; }
+    .curr-btn { padding: 7px 11px; font-size: 0.79rem; }
+    .bill-btn.active, .curr-btn.active { background: var(--brand); color: #FFFFFF; }
     .save-chip {
       font-size: 0.7rem;
       font-weight: 700;
@@ -1579,10 +1587,10 @@
         <div class="container hero-inner">
           <h1>Let&rsquo;s <em>bloom</em> together.</h1>
           <p class="hero-lead">
-            A calm, women-only space to learn Quran Reading, Hifz, Arabic, Islamic Books, Motherhood &amp; Self-Care, and <strong>free Revert Support</strong> from home.
+            A dedicated women-only online academy for Quran Reading, Hifz, Arabic, Islamic Book Club, Motherhood &amp; Self-Care, and <strong>complimentary Revert Support</strong>.
           </p>
           <div class="hero-cta-row">
-            <button class="btn btn-primary" data-open-modal="General Trial">Book Free 20-Min Intro</button>
+            <button class="btn btn-primary" data-open-modal="General Trial">Request Free 20-Min Intro</button>
             <button class="btn btn-secondary" data-page-link="programs">Explore Programs</button>
           </div>
         </div>
@@ -1591,7 +1599,7 @@
       <div class="contrast-strip">
         <div class="container contrast-strip-inner">
           <span class="strip-item"><span class="strip-dot"></span>Kashmiri &middot; Urdu &middot; English &middot; Arabic</span>
-          <span class="strip-item"><span class="strip-dot"></span>Flexible Schedule &middot; Free 20-Min Intro</span>
+          <span class="strip-item"><span class="strip-dot"></span>Flexible Worldwide Scheduling</span>
           <span class="strip-item"><span class="strip-dot"></span>100% Free Revert Support</span>
         </div>
       </div>
@@ -1602,11 +1610,11 @@
           <div style="text-align: center; max-width: 640px; margin: 0 auto;">
             <div class="kicker">Pause &amp; Connect with Allah</div>
             <h2 style="font-size: clamp(1.95rem, 3.2vw, 2.6rem);">Bloom a petal or find your season</h2>
-            <p style="color: var(--ink-body); font-size: 0.95rem; margin: 8px 0 0;">Tap a petal for a gentle Quran verse or Dua, or take our creative 30-second quiz to discover your Petal Season.</p>
+            <p style="color: var(--ink-body); font-size: 0.95rem; margin: 8px 0 0;">Select a petal for a Quranic reflection, or complete our brief 3-question guide to find the learning path suited to your season.</p>
 
             <div class="mode-switch" role="tablist" aria-label="Interactive Home Experience">
-              <button type="button" class="mode-btn active" data-home-mode="panel-petal">Tap a Petal (Heart &amp; Dua)</button>
-              <button type="button" class="mode-btn" data-home-mode="panel-season">Petal Season Quiz</button>
+              <button type="button" class="mode-btn active" data-home-mode="panel-petal">Tap a Petal (Quranic Reflections)</button>
+              <button type="button" class="mode-btn" data-home-mode="panel-season">Petal Season Guide</button>
             </div>
           </div>
 
@@ -1726,9 +1734,9 @@
         <div class="container">
           <div class="section-head">
             <div>
-              <div class="kicker">What We Offer</div>
+              <div class="kicker">Academic Tracks</div>
               <h2>Choose your path at Petal</h2>
-              <p>Pick what you are looking for to jump straight to its curriculum and details.</p>
+              <p>Select a field of study below to review its structured curriculum and enrollment details.</p>
             </div>
           </div>
 
@@ -2005,15 +2013,15 @@
           <div class="tools-bar">
             <button type="button" class="tool-trigger" data-drawer="drawer-quiz">
               <div>
-                <strong>Not sure where to begin?</strong>
-                <span>Take a 30-second 3-question level check</span>
+                <strong>Unsure where to begin?</strong>
+                <span>Complete our brief 3-question placement guide</span>
               </div>
-              <span class="btn btn-secondary btn-sm">Open Quiz</span>
+              <span class="btn btn-secondary btn-sm">Open Guide</span>
             </button>
             <button type="button" class="tool-trigger" data-drawer="drawer-hifz">
               <div>
                 <strong>Planning your Hifz journey?</strong>
-                <span>Estimate your timeline with our Hifz Calculator</span>
+                <span>Estimate your memorization timeline</span>
               </div>
               <span class="btn btn-secondary btn-sm">Calculator</span>
             </button>
@@ -2022,9 +2030,9 @@
           <div class="tool-drawer" id="drawer-quiz">
             <div class="quiz-grid">
               <div>
-                <span class="quiz-step-pill" id="quiz-pill">Quick Placement Check &middot; Step 1 of 3</span>
+                <span class="quiz-step-pill" id="quiz-pill">Placement Guide &middot; Step 1 of 3</span>
                 <h3 style="font-size: 1.7rem; margin-bottom: 8px;">Find your right Petal class</h3>
-                <p style="font-size: 0.91rem; color: var(--ink-body); margin: 0;">Answer 3 quick questions and we will suggest the best Petal track and weekly rhythm for you.</p>
+                <p style="font-size: 0.91rem; color: var(--ink-body); margin: 0;">Answer three brief questions to receive a tailored curriculum and weekly pace recommendation.</p>
               </div>
               <div>
                 <div id="quiz-active">
@@ -2036,8 +2044,8 @@
                   <div style="font-family: var(--serif); font-size: 1.45rem; font-weight: 700; color: var(--brand-deep); margin-bottom: 6px;" id="qr-track"></div>
                   <p style="font-size: 0.89rem; color: var(--ink-body); margin: 0 0 14px;" id="qr-meta"></p>
                   <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                    <button class="btn btn-primary btn-sm" id="qr-book-btn">Book Free 20-Min Intro</button>
-                    <button class="btn btn-secondary btn-sm" id="qr-reset-btn">Try Again</button>
+                    <button class="btn btn-primary btn-sm" id="qr-book-btn">Request Free 20-Min Intro</button>
+                    <button class="btn btn-secondary btn-sm" id="qr-reset-btn">Start Over</button>
                   </div>
                 </div>
               </div>
@@ -2048,7 +2056,7 @@
             <div class="hifz-grid">
               <div>
                 <h3 style="font-size: 1.6rem; margin-bottom: 6px;">Hifz Goal Calculator</h3>
-                <p style="font-size: 0.89rem; color: var(--ink-body); margin: 0 0 16px;">Pick your memorization goal and comfortable daily pace:</p>
+                <p style="font-size: 0.89rem; color: var(--ink-body); margin: 0 0 16px;">Select your memorization goal and comfortable daily pace:</p>
                 <div style="margin-bottom: 14px;">
                   <div class="kicker">1. Memorization Goal</div>
                   <div class="choice-grid" id="goal-choices">
@@ -2061,7 +2069,7 @@
                 <div>
                   <div class="kicker">2. Daily Pace (5 days/week)</div>
                   <div class="choice-grid" id="pace-choices">
-                    <button type="button" class="choice-btn" data-pace="0.2" data-pace-label="3 lines per day"><strong>3 Lines / Day</strong><span>~15 min &middot; Busy moms</span></button>
+                    <button type="button" class="choice-btn" data-pace="0.2" data-pace-label="3 lines per day"><strong>3 Lines / Day</strong><span>~15 min &middot; Busy schedules</span></button>
                     <button type="button" class="choice-btn selected" data-pace="0.5" data-pace-label="half a page per day"><strong>Half Page / Day</strong><span>~25 min &middot; Balanced</span></button>
                     <button type="button" class="choice-btn" data-pace="1" data-pace-label="1 page per day"><strong>1 Page / Day</strong><span>~45 min &middot; Dedicated</span></button>
                     <button type="button" class="choice-btn" data-pace="2" data-pace-label="2 pages per day"><strong>2 Pages / Day</strong><span>~75 min &middot; Intensive</span></button>
@@ -2111,15 +2119,15 @@
                 </ul>
               </div>
               <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 12px;">
-                <button class="btn btn-primary btn-sm" id="rsvp-btn">Reserve My Seat</button>
-                <span style="font-size: 0.84rem; font-weight: 700; color: var(--brand);" id="seat-count">6 seats left in this circle</span>
+                <button class="btn btn-primary btn-sm" id="rsvp-btn">Reserve a Seat</button>
+                <span style="font-size: 0.84rem; font-weight: 600; color: var(--ink-muted);">Small circle &middot; Limited capacity for thoughtful discussion</span>
               </div>
             </div>
 
             <div class="schedule-card">
               <div>
                 <h3>4-Week Reading Schedule</h3>
-                <p style="font-size: 0.9rem; color: rgba(255,253,251,0.85); margin: 0;">Even if you fall behind on reading, come with your tea and listen in.</p>
+                <p style="font-size: 0.9rem; color: rgba(255,253,251,0.85); margin: 0;">Whether you have completed the weekly chapters or prefer to listen quietly, you are always welcome.</p>
                 <div class="week-list">
                   <div class="week-row">
                     <div class="week-num">Week 1</div>
@@ -2146,13 +2154,12 @@
       </section>
     </div>
 
-    <!-- ================= PAGE 5: PLANS & FAQ ================= -->
+    <!-- ================= PAGE 4: TUITION, PLANS & FAQ ================= -->
     <div class="page-view" id="page-plans">
       <div class="page-banner">
         <div class="container">
-          <div class="page-banner-label">Simple, Honest Fees</div>
-          <h1>Free trial, affordable plans &amp; FAQ</h1>
-          <p>Always begin with a free 20-minute intro on Google Meet first. Revert Support is 100% free, always.</p>
+          <h1>Tuition, Plans &amp; FAQ</h1>
+          <p>Begin with a complimentary 20-minute introductory session on Google Meet. Revert Support is permanently free of charge.</p>
         </div>
       </div>
 
@@ -2160,72 +2167,80 @@
         <div class="container">
           <div class="section-head">
             <div>
-              <h2>Choose a plan that fits your week</h2>
-              <p>Switch between Monthly and Annual plans anytime.</p>
+              <h2>Tuition &amp; Study Options</h2>
+              <p>Select your preferred currency and billing schedule below.</p>
             </div>
-            <div class="billing-wrap" role="group" aria-label="Billing cycle">
-              <button class="bill-btn active" data-billing="monthly">Monthly</button>
-              <button class="bill-btn" data-billing="annual">Annual <span class="save-chip">Save 20%</span></button>
+            <div class="plans-controls">
+              <div class="currency-wrap" role="group" aria-label="Display currency">
+                <button type="button" class="curr-btn active" data-currency="INR">INR &#8377;</button>
+                <button type="button" class="curr-btn" data-currency="EUR">EUR &euro;</button>
+                <button type="button" class="curr-btn" data-currency="GBP">GBP &pound;</button>
+                <button type="button" class="curr-btn" data-currency="USD">USD $</button>
+              </div>
+              <div class="billing-wrap" role="group" aria-label="Billing cycle">
+                <button type="button" class="bill-btn active" data-billing="monthly">Monthly</button>
+                <button type="button" class="bill-btn" data-billing="annual">Annual <span class="save-chip">20% off</span></button>
+              </div>
             </div>
           </div>
 
           <div class="plans-grid">
             <article class="plan-card">
-              <span class="plan-badge">Start Here</span>
+              <span class="plan-badge">Introductory Session</span>
               <h3>Free Trial Intro</h3>
-              <p class="plan-sub">Meet on Google Meet with a flexible time before committing.</p>
-              <div class="plan-price">₹0</div>
-              <span class="plan-period">Complimentary 20-min session</span>
+              <p class="plan-sub">A private 20-minute consultation on Google Meet scheduled around your time zone before enrolling.</p>
+              <div class="plan-price" data-plan="free">&#8377;0</div>
+              <span class="plan-period">Complimentary 20-minute session</span>
               <ul class="check-list plan-list">
                 <li>20-minute private intro on Google Meet</li>
-                <li>Gentle level placement check</li>
-                <li>Personalized weekly study plan</li>
-                <li>No advance payment needed</li>
+                <li>Individual level placement review</li>
+                <li>Tailored weekly study recommendation</li>
+                <li>No obligation or advance payment</li>
               </ul>
-              <button class="btn btn-secondary" style="width: 100%;" data-open-modal="General Trial">Book Free Trial</button>
+              <button class="btn btn-secondary" style="width: 100%;" data-open-modal="General Trial">Request Free Intro</button>
             </article>
 
             <article class="plan-card featured">
-              <span class="plan-badge">Most Popular</span>
+              <span class="plan-badge">Small-Group Tuition</span>
               <h3>Small-Group Circle</h3>
-              <p class="plan-sub">Weekly learning with 4&ndash;6 sisters in Reading, Arabic, Book Club, or Motherhood.</p>
-              <div class="plan-price" data-monthly="₹999" data-annual="₹799">₹999</div>
-              <span class="plan-period plan-billing-note" data-monthly="per month &middot; cancel anytime" data-annual="per month (billed ₹9,588/year)">per month &middot; cancel anytime</span>
+              <p class="plan-sub">Structured weekly classes with 4&ndash;6 sisters in Quran Reading, Arabic, Book Club, or Motherhood.</p>
+              <div class="plan-price" data-plan="group">&#8377;999</div>
+              <span class="plan-period plan-billing-note" data-plan-note="group">per month &middot; cancel anytime</span>
               <ul class="check-list plan-list">
-                <li>2 flexible live classes every week</li>
+                <li>2 flexible live sessions per week</li>
                 <li>Includes weekly Petal Book Club</li>
-                <li>Weekly PDF notes &amp; reminders</li>
+                <li>Structured PDF notes &amp; study guides</li>
                 <li>Kashmiri, Urdu, English &amp; Arabic</li>
               </ul>
-              <button class="btn btn-primary" style="width: 100%;" data-open-modal="Small-Group Plan">Start with Free Trial</button>
+              <button class="btn btn-primary" style="width: 100%;" data-open-modal="Small-Group Plan">Begin with Free Intro</button>
             </article>
 
             <article class="plan-card">
-              <span class="plan-badge">Personal Pace</span>
+              <span class="plan-badge">Private 1-on-1 Tuition</span>
               <h3>1-on-1 Dedicated Teacher</h3>
-              <p class="plan-sub">Private 1-on-1 classes for Quran Reading, Hifz, Arabic, or Motherhood.</p>
-              <div class="plan-price" data-monthly="₹1,999" data-annual="₹1,599">₹1,999</div>
-              <span class="plan-period plan-billing-note" data-monthly="per month &middot; flexible days" data-annual="per month (billed ₹19,188/year)">per month &middot; flexible days</span>
+              <p class="plan-sub">Individualized private instruction for Quran Reading, Hifz, Arabic, or Motherhood &amp; Self-Care.</p>
+              <div class="plan-price" data-plan="private">&#8377;1,999</div>
+              <span class="plan-period plan-billing-note" data-plan-note="private">per month &middot; flexible scheduling</span>
               <ul class="check-list plan-list">
-                <li>2&ndash;3 private 1-on-1 classes/week</li>
-                <li>Custom Hifz &amp; revision tracker</li>
-                <li>Free access to weekly Book Club</li>
-                <li>Easy 12-hour rescheduling</li>
+                <li>2&ndash;3 private 1-on-1 sessions per week</li>
+                <li>Personal Hifz &amp; revision progress plan</li>
+                <li>Complimentary weekly Book Club access</li>
+                <li>Flexible 12-hour rescheduling policy</li>
               </ul>
-              <button class="btn btn-secondary" style="width: 100%;" data-open-modal="1-on-1 Personal Plan">Start with Free Trial</button>
+              <button class="btn btn-secondary" style="width: 100%;" data-open-modal="1-on-1 Personal Plan">Begin with Free Intro</button>
             </article>
           </div>
 
           <div class="revert-banner">
             <div>
-              <strong style="font-size: 1.05rem; color: #FFFFFF;">New to Islam? Revert Support is 100% Free, Always.</strong>
-              <div style="font-size: 0.89rem; color: rgba(255,253,251,0.86); margin-top: 3px;">Private, flexible guidance on Salah, foundational Islam, beginner Quran reading, and sisterhood at zero cost.</div>
+              <strong style="font-size: 1.05rem; color: #FFFFFF;">Revert Support Programme: Permanently Free of Charge</strong>
+              <div style="font-size: 0.89rem; color: rgba(255,253,251,0.86); margin-top: 3px;">Confidential, flexible guidance in Salah, foundational Islam, beginner Quran reading, and sisterhood at zero tuition cost.</div>
             </div>
-            <button class="btn btn-gold btn-sm" data-open-modal="Revert Support (100% Free)">Book Free Revert Support</button>
+            <button class="btn btn-gold btn-sm" data-open-modal="Revert Support (100% Free)">Request Free Revert Support</button>
           </div>
 
           <div class="waiver-note">
-            <strong>Need financial flexibility?</strong> Email us privately at <a href="mailto:sheikhfaizariyaz1@gmail.com" style="color: var(--brand); font-weight: 700; text-decoration: underline;">sheikhfaizariyaz1@gmail.com</a>. We quietly offer student discounts and fee waivers.
+            <strong>Scholarships &amp; Fee Reductions:</strong> If tuition presents a financial barrier, please write confidentially to <a href="mailto:sheikhfaizariyaz1@gmail.com" style="color: var(--brand); font-weight: 700; text-decoration: underline;">sheikhfaizariyaz1@gmail.com</a>. Student reductions and fee waivers are quietly available.
           </div>
         </div>
       </section>
@@ -2234,59 +2249,69 @@
         <div class="container">
           <div class="section-head" style="justify-content: center; text-align: center;">
             <div>
-              <div class="kicker">Questions Answered</div>
-              <h2>Common questions from sisters</h2>
+              <div class="kicker">Frequently Asked Questions</div>
+              <h2>Enrollment, Privacy &amp; Scheduling</h2>
             </div>
           </div>
 
           <div class="faq-list">
             <div class="faq-item">
               <button class="faq-q" aria-expanded="false">
-                <span>How does Petal support privacy for sisters who observe niqab?</span>
+                <span>How does Petal uphold privacy for sisters who observe niqab?</span>
                 <span class="faq-icon">+</span>
               </button>
               <div class="faq-a">
-                <div class="faq-a-inner">We respect privacy and sisters who observe niqab. Every class at Petal is women-only on Google Meet, with no requirement to turn on a camera.</div>
+                <div class="faq-a-inner">We respect privacy and sisters who observe niqab. Every class at Petal is strictly women-only on Google Meet, with no requirement to enable a camera.</div>
               </div>
             </div>
 
             <div class="faq-item">
               <button class="faq-q" aria-expanded="false">
-                <span>I am an adult complete beginner. Can I still join?</span>
+                <span>Can I enroll from Germany, Europe, the UK, or North America?</span>
                 <span class="faq-icon">+</span>
               </button>
               <div class="faq-a">
-                <div class="faq-a-inner">Yes! Many sisters start from scratch with Arabic letters and Qaidah Nooraniyyah in a warm, judgment-free space at a gentle pace.</div>
+                <div class="faq-a-inner">Yes. Petal welcomes students internationally across Central European (CET/CEST), UK, Middle East, North American, and Indian time zones. All class times are arranged flexibly around your local schedule.</div>
               </div>
             </div>
 
             <div class="faq-item">
               <button class="faq-q" aria-expanded="false">
-                <span>Which languages do Petal teachers speak?</span>
+                <span>I am an adult complete beginner. May I still enroll?</span>
                 <span class="faq-icon">+</span>
               </button>
               <div class="faq-a">
-                <div class="faq-a-inner">Our teachers teach in <strong>Kashmiri, Urdu, English, and Arabic</strong>. Just let us know your preferred language when booking your free intro.</div>
+                <div class="faq-a-inner">Yes. Many adult learners start from the very first Arabic letters through Qaidah Nooraniyyah in a patient, respectful, judgment-free environment at a steady personal pace.</div>
               </div>
             </div>
 
             <div class="faq-item">
               <button class="faq-q" aria-expanded="false">
-                <span>How do I book my free 20-minute trial class?</span>
+                <span>Which languages of instruction are offered?</span>
                 <span class="faq-icon">+</span>
               </button>
               <div class="faq-a">
-                <div class="faq-a-inner">Tap any &ldquo;Book Free Trial&rdquo; button or email <strong>sheikhfaizariyaz1@gmail.com</strong> directly with your preferred class, language, and best days. We reply personally within 24 hours with your Google Meet link.</div>
+                <div class="faq-a-inner">Instruction is available in <strong>Kashmiri, Urdu, English, and Arabic</strong>. Please indicate your preferred language when requesting your introductory session.</div>
               </div>
             </div>
 
             <div class="faq-item">
               <button class="faq-q" aria-expanded="false">
-                <span>What if I miss a class or need to reschedule?</span>
+                <span>How do I schedule my complimentary 20-minute introductory session?</span>
                 <span class="faq-icon">+</span>
               </button>
               <div class="faq-a">
-                <div class="faq-a-inner">Life, work, and motherhood happen! You can reschedule any 1-on-1 session with 12 hours&rsquo; notice at no extra cost, and group circles include weekly study notes.</div>
+                <div class="faq-a-inner">Select any &ldquo;Request Free Intro&rdquo; button or email <strong>sheikhfaizariyaz1@gmail.com</strong> directly with your chosen track, preferred language, and time zone. We respond personally within 24 hours with your Google Meet link.</div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">
+                <span>What is the policy if I miss a class or need to reschedule?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-a">
+                <div class="faq-a-inner">We understand that family, work, and academic schedules shift. Private 1-on-1 sessions may be rescheduled with 12 hours&rsquo; notice at no additional fee, and group circles provide structured weekly study notes.</div>
               </div>
             </div>
           </div>
@@ -2415,7 +2440,7 @@
           <strong class="footer-brand">Petal</strong>
           <span class="footer-tagline">Bismillah, and let&rsquo;s bloom together.</span>
         </div>
-        <div class="footer-sub">&copy; 2026 Petal &middot; Women-only flexible learning</div>
+        <div class="footer-sub">&copy; 2026 Petal &middot; Women-only &middot; Worldwide flexible scheduling</div>
         <div class="footer-contact">
           Contact: <a href="mailto:sheikhfaizariyaz1@gmail.com">sheikhfaizariyaz1@gmail.com</a>
         </div>
@@ -2439,8 +2464,8 @@
       <button class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
 
       <div id="modal-form-wrap">
-        <h3 id="modal-title">Book Your Free Intro</h3>
-        <p class="modal-sub">Send your request to <strong>sheikhfaizariyaz1@gmail.com</strong> for a free 20-min intro on Google Meet. We respect privacy and sisters who observe niqab.</p>
+        <h3 id="modal-title">Request a Complimentary Intro</h3>
+        <p class="modal-sub">Send your inquiry to <strong>sheikhfaizariyaz1@gmail.com</strong> for a private 20-minute intro on Google Meet. We respect privacy and sisters who observe niqab.</p>
 
         <form id="booking-form">
           <div class="form-field">
@@ -2469,20 +2494,20 @@
           </div>
 
           <div class="form-field">
-            <label for="sister-notes">Preferred language &amp; days/times</label>
-            <textarea id="sister-notes" rows="3" placeholder="e.g., Kashmiri/Urdu, preferred days and times (flexible schedule)"></textarea>
+            <label for="sister-notes">Preferred language, time zone &amp; availability</label>
+            <textarea id="sister-notes" rows="3" placeholder="e.g., English / Urdu, Germany (CET), weekday evenings"></textarea>
           </div>
 
-          <button type="submit" class="btn btn-primary" style="width: 100%;">Prepare My Email Request</button>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Prepare Inquiry Email</button>
           <p style="text-align: center; font-size: 0.79rem; color: var(--ink-muted); margin: 11px 0 0;">
-            Or email directly: <a href="mailto:sheikhfaizariyaz1@gmail.com" style="color: var(--brand); font-weight: 600; text-decoration: underline;">sheikhfaizariyaz1@gmail.com</a>
+            Or write directly: <a href="mailto:sheikhfaizariyaz1@gmail.com" style="color: var(--brand); font-weight: 600; text-decoration: underline;">sheikhfaizariyaz1@gmail.com</a>
           </p>
         </form>
       </div>
 
       <div class="success-state" id="modal-success">
         <div class="success-badge">✉</div>
-        <h3>Ready to Send!</h3>
+        <h3>Your Inquiry Is Ready</h3>
         <p class="modal-sub" id="success-message" style="margin-top: 6px;"></p>
         <div style="display: flex; flex-direction: column; gap: 9px; margin-bottom: 12px;">
           <a class="btn btn-primary" id="send-gmail-btn" href="#" target="_blank" rel="noopener noreferrer" style="width: 100%;">Send via Gmail</a>
@@ -3110,38 +3135,73 @@
       });
       updateHifzPlan();
 
-      // Book Club RSVP
+      // Book Club RSVP (Direct transparent reservation)
       const rsvpBtn = document.getElementById('rsvp-btn');
-      const seatCountEl = document.getElementById('seat-count');
-      let seatsLeft = 6;
-      let reserved = false;
-      rsvpBtn.addEventListener('click', () => {
-        if (!reserved) {
-          reserved = true;
-          seatsLeft -= 1;
-          rsvpBtn.textContent = 'Confirm by Email ✓';
-          rsvpBtn.classList.remove('btn-primary');
-          rsvpBtn.classList.add('btn-gold');
-          seatCountEl.textContent = seatsLeft + ' seats left in this circle';
-          showToast('Seat held! Click again to confirm by email.');
-        } else {
-          openModal("Sisters' Book Club", 'I would like to confirm my seat for the Petal Book Club (flexible schedule).');
-        }
-      });
+      if (rsvpBtn) {
+        rsvpBtn.addEventListener('click', () => {
+          openModal("Sisters' Book Club", 'I would like to reserve a seat for the Petal Book Club (flexible weekly schedule).');
+        });
+      }
 
-      // Monthly / Annual Pricing Toggle
+      // International Currency & Monthly / Annual Tuition Engine
+      const TUITION_RATES = {
+        INR: {
+          free: '₹0',
+          group: { monthly: '₹999', annual: '₹799', mNote: 'per month · cancel anytime', aNote: 'per month (billed ₹9,588/year)' },
+          private: { monthly: '₹1,999', annual: '₹1,599', mNote: 'per month · flexible scheduling', aNote: 'per month (billed ₹19,188/year)' }
+        },
+        EUR: {
+          free: '€0',
+          group: { monthly: '€12', annual: '€10', mNote: 'per month · cancel anytime', aNote: 'per month (billed €115/year)' },
+          private: { monthly: '€24', annual: '€19', mNote: 'per month · flexible scheduling', aNote: 'per month (billed €228/year)' }
+        },
+        GBP: {
+          free: '£0',
+          group: { monthly: '£10', annual: '£8', mNote: 'per month · cancel anytime', aNote: 'per month (billed £96/year)' },
+          private: { monthly: '£20', annual: '£16', mNote: 'per month · flexible scheduling', aNote: 'per month (billed £192/year)' }
+        },
+        USD: {
+          free: '$0',
+          group: { monthly: '$13', annual: '$10', mNote: 'per month · cancel anytime', aNote: 'per month (billed $120/year)' },
+          private: { monthly: '$26', annual: '$21', mNote: 'per month · flexible scheduling', aNote: 'per month (billed $252/year)' }
+        }
+      };
+      let activeCurrency = 'INR';
+      let activeBilling = 'monthly';
       const billBtns = document.querySelectorAll('.bill-btn');
-      const priceEls = document.querySelectorAll('.plan-price[data-monthly]');
-      const noteEls = document.querySelectorAll('.plan-billing-note');
+      const currBtns = document.querySelectorAll('.curr-btn');
+
+      function updateTuitionDisplay() {
+        const rates = TUITION_RATES[activeCurrency];
+        const freeEl = document.querySelector('[data-plan="free"]');
+        const grpEl = document.querySelector('[data-plan="group"]');
+        const prvEl = document.querySelector('[data-plan="private"]');
+        const grpNote = document.querySelector('[data-plan-note="group"]');
+        const prvNote = document.querySelector('[data-plan-note="private"]');
+        if (freeEl) freeEl.textContent = rates.free;
+        if (grpEl) grpEl.textContent = rates.group[activeBilling];
+        if (prvEl) prvEl.textContent = rates.private[activeBilling];
+        if (grpNote) grpNote.textContent = activeBilling === 'monthly' ? rates.group.mNote : rates.group.aNote;
+        if (prvNote) prvNote.textContent = activeBilling === 'monthly' ? rates.private.mNote : rates.private.aNote;
+      }
+
       billBtns.forEach(btn => {
         btn.addEventListener('click', () => {
           billBtns.forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
-          const mode = btn.dataset.billing;
-          priceEls.forEach(el => { el.textContent = el.dataset[mode]; });
-          noteEls.forEach(el => { el.textContent = el.dataset[mode]; });
+          activeBilling = btn.dataset.billing;
+          updateTuitionDisplay();
         });
       });
+      currBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          currBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeCurrency = btn.dataset.currency;
+          updateTuitionDisplay();
+        });
+      });
+      updateTuitionDisplay();
 
       // FAQ Accordion
       document.querySelectorAll('.faq-q').forEach(btn => {
@@ -3216,15 +3276,15 @@
         const program = programSelect.value;
         const notes = notesInput.value.trim() || 'Not specified';
 
-        const subject = 'Petal Class Request: ' + program + ' (' + name + ')';
+        const subject = 'Petal Inquiry: ' + program + ' (' + name + ')';
         const body =
           'Assalamu Alaikum,\n\n' +
-          'I would like to book a free 20-minute intro on Google Meet at Petal.\n\n' +
+          'I would like to request a complimentary 20-minute introductory session on Google Meet at Petal.\n\n' +
           'Name: ' + name + '\n' +
           'Reply Email: ' + email + '\n' +
           'Program / Plan: ' + program + '\n' +
-          'Language / Preferred Times: ' + notes + '\n\n' +
-          'JazakAllahu Khayran!';
+          'Language, Time Zone & Availability: ' + notes + '\n\n' +
+          'JazakAllahu Khayran.';
 
         latestPlainMessage = 'To: ' + PETAL_EMAIL + '\nSubject: ' + subject + '\n\n' + body;
 
@@ -3239,15 +3299,15 @@
 
         formWrap.style.display = 'none';
         successMessage.innerHTML =
-          'JazakAllahu Khayran, <strong>' + escapeHtml(name) + '</strong>! Tap below to send your pre-filled inquiry straight to <strong>' + PETAL_EMAIL + '</strong>.';
+          'JazakAllahu Khayran, <strong>' + escapeHtml(name) + '</strong>. Select an option below to send your pre-filled inquiry to <strong>' + PETAL_EMAIL + '</strong>.';
         successWrap.classList.add('show');
         bookingForm.reset();
-        showToast('Email ready to send to Petal!');
+        showToast('Your inquiry email is ready to send.');
       });
 
       copyRequestBtn.addEventListener('click', () => {
         if (navigator.clipboard && latestPlainMessage) {
-          navigator.clipboard.writeText(latestPlainMessage).then(() => showToast('Copied! Paste into any email to ' + PETAL_EMAIL));
+          navigator.clipboard.writeText(latestPlainMessage).then(() => showToast('Copied. Paste into any email to ' + PETAL_EMAIL));
         } else {
           showToast('Email us directly at ' + PETAL_EMAIL);
         }
