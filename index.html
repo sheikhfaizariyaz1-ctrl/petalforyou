@@ -1279,30 +1279,96 @@
     }
 
     footer {
+      position: relative;
+      overflow: hidden;
       background: var(--brand-deep);
-      color: rgba(255, 253, 251, 0.84);
-      padding: 34px 0 28px;
+      color: rgba(255, 253, 251, 0.88);
+      padding: 44px 0 36px;
       font-size: 0.86rem;
       border-top: 3px solid var(--gold);
+      box-shadow: inset 0 6px 0 0 var(--brand-deep), inset 0 7px 0 0 rgba(232, 192, 130, 0.34);
+    }
+    .footer-botanical {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      user-select: none;
+      opacity: 0.28;
+    }
+    .footer-veil {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(61, 16, 32, 0.56) 0%, rgba(61, 16, 32, 0.12) 72%, rgba(61, 16, 32, 0) 100%);
+      pointer-events: none;
     }
     .footer-inner {
+      position: relative;
+      z-index: 2;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 18px;
+      gap: 20px;
     }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
-    .footer-links button, .footer-links a {
+    .footer-meta {
+      min-width: 0;
+      max-width: 100%;
+    }
+    .footer-brand-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+    }
+    .footer-brand {
+      font-family: var(--brand-font);
+      font-size: 2.7rem;
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+    }
+    .footer-tagline {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.18rem;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--gold-light);
+    }
+    .footer-sub {
+      margin-top: 6px;
+      font-size: 0.84rem;
+      font-weight: 400;
+      line-height: 1.5;
+      color: rgba(255, 253, 251, 0.78);
+    }
+    .footer-contact {
+      margin-top: 4px;
+      font-size: 0.85rem;
+      font-weight: 400;
+      line-height: 1.45;
+      color: rgba(255, 253, 251, 0.88);
+      overflow-wrap: anywhere;
+    }
+    .footer-contact a {
+      color: var(--gold-light);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
+    .footer-links button:not(.btn), .footer-links a {
       background: transparent;
       border: none;
       padding: 0;
-      color: rgba(255, 253, 251, 0.88);
-      font-size: 0.86rem;
+      color: rgba(255, 253, 251, 0.9);
+      font-size: 0.88rem;
       font-weight: 500;
       cursor: pointer;
     }
-    .footer-links button:hover, .footer-links a:hover { color: var(--gold-light); }
+    .footer-links button:not(.btn):hover, .footer-links a:hover { color: var(--gold-light); text-decoration: underline; }
 
     /* Modal & Toast */
     .modal-backdrop {
@@ -1423,7 +1489,14 @@
       .stage-row { grid-template-columns: 1fr; gap: 4px; }
       .founder-content, .curriculum-panel, .dua-card, .season-quiz-box, .bookclub-card, .schedule-card, .modal { padding: 20px; }
       .modal { max-height: 90dvh; -webkit-overflow-scrolling: touch; }
-      footer { padding-bottom: max(30px, env(safe-area-inset-bottom)); }
+      footer { padding: 34px 0 max(30px, env(safe-area-inset-bottom)); }
+      .footer-botanical { opacity: 0.2; }
+      .footer-inner { flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+      .footer-brand-row { flex-direction: column; align-items: center; gap: 2px; }
+      .footer-brand { font-size: 2.35rem; }
+      .footer-tagline { font-size: 1.06rem; }
+      .footer-sub, .footer-contact { font-size: 0.82rem; }
+      .footer-links { justify-content: center; gap: 12px 16px; }
       .toast { left: 16px; right: 16px; max-width: none; text-align: center; }
     }
   </style>
@@ -2222,17 +2295,132 @@
     </div>
   </main>
 
-  <!-- High-Contrast Footer -->
+  <!-- Deep Burgundy Fine-Press Footer with Antique-Gold Foil Engraving (Chinar Leaves, Rose, Marigold, Lily & Blossoms) -->
   <footer>
+    <svg class="footer-botanical" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <!-- Iconic 5-Lobed Kashmiri Chinar Leaf (Fine-Line Gold Etching) -->
+        <g id="chinar-leaf" stroke="#E8C082" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M0 44 L0 26 C-12 24 -24 28 -36 22 C-28 16 -24 10 -22 4 C-34 2 -46 -2 -54 -14 C-40 -14 -30 -16 -22 -22 C-28 -32 -32 -44 -28 -56 C-18 -46 -12 -38 -6 -30 C-4 -44 -2 -58 0 -70 C2 -58 4 -44 6 -30 C12 -38 18 -46 28 -56 C32 -44 28 -32 22 -22 C30 -16 40 -14 54 -14 C46 -2 34 2 22 4 C24 10 28 16 36 22 C24 28 12 24 0 26 Z" fill="#E8C082" fill-opacity="0.06" stroke-width="1.35" />
+          <path d="M0 28 L0 -60 M0 16 L-26 16 M0 16 L26 16 M0 4 L-42 -11 M0 4 L42 -11 M0 -10 L-22 -44 M0 -10 L22 -44" stroke-width="0.95" stroke-opacity="0.78" />
+        </g>
+
+        <!-- Layered Rose Blossom (Gold-Foil Etching) -->
+        <g id="rose-bloom" stroke="#E8C082" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M0 -26 C12 -24 20 -14 16 -2 C24 4 22 18 10 22 C4 28 -10 26 -16 18 C-26 14 -26 -2 -16 -10 C-18 -20 -10 -26 0 -26 Z" fill="#E8C082" fill-opacity="0.05" stroke-width="1.2" />
+          <path d="M0 -16 C9 -16 15 -7 11 2 C15 9 8 17 -1 16 C-11 16 -16 8 -12 -1 C-15 -10 -8 -16 0 -16 Z" fill="none" stroke-width="1.05" />
+          <path d="M-5 -4 C-2 -9 6 -8 7 -2 C8 5 1 9 -4 6 C-8 3 -7 -4 -2 -4 C2 -4 3 1 0 3" fill="none" stroke-width="1.1" />
+        </g>
+
+        <!-- Radiant Marigold Blossom (Gold-Foil Etching) -->
+        <g id="marigold-bloom" stroke="#E8C082">
+          <g fill="#E8C082" fill-opacity="0.04" stroke-width="1.05">
+            <ellipse rx="6.5" ry="18" transform="rotate(0) translate(0 -12)" />
+            <ellipse rx="6.5" ry="18" transform="rotate(30) translate(0 -12)" />
+            <ellipse rx="6.5" ry="18" transform="rotate(60) translate(0 -12)" />
+            <ellipse rx="6.5" ry="18" transform="rotate(90) translate(0 -12)" />
+            <ellipse rx="6.5" ry="18" transform="rotate(120) translate(0 -12)" />
+            <ellipse rx="6.5" ry="18" transform="rotate(150) translate(0 -12)" />
+            <ellipse rx="6.5" ry="18" transform="rotate(180) translate(0 -12)" />
+            <ellipse rx="6.5" ry="18" transform="rotate(210) translate(0 -12)" />
+            <ellipse rx="6.5" ry="18" transform="rotate(240) translate(0 -12)" />
+            <ellipse rx="6.5" ry="18" transform="rotate(270) translate(0 -12)" />
+            <ellipse rx="6.5" ry="18" transform="rotate(300) translate(0 -12)" />
+            <ellipse rx="6.5" ry="18" transform="rotate(330) translate(0 -12)" />
+          </g>
+          <circle r="8.5" fill="none" stroke-width="1.05" />
+          <circle r="3.2" fill="#E8C082" fill-opacity="0.35" stroke="none" />
+        </g>
+
+        <!-- Graceful Lily Blossom (Gold-Foil Etching) -->
+        <g id="lily-bloom" stroke="#E8C082" stroke-linecap="round">
+          <g fill="#E8C082" fill-opacity="0.05" stroke-width="1.15">
+            <path d="M0 -4 C10 -16 11 -34 0 -42 C-11 -34 -10 -16 0 -4 Z" transform="rotate(0)" />
+            <path d="M0 -4 C10 -16 11 -34 0 -42 C-11 -34 -10 -16 0 -4 Z" transform="rotate(60)" />
+            <path d="M0 -4 C10 -16 11 -34 0 -42 C-11 -34 -10 -16 0 -4 Z" transform="rotate(120)" />
+            <path d="M0 -4 C10 -16 11 -34 0 -42 C-11 -34 -10 -16 0 -4 Z" transform="rotate(180)" />
+            <path d="M0 -4 C10 -16 11 -34 0 -42 C-11 -34 -10 -16 0 -4 Z" transform="rotate(240)" />
+            <path d="M0 -4 C10 -16 11 -34 0 -42 C-11 -34 -10 -16 0 -4 Z" transform="rotate(300)" />
+          </g>
+          <g stroke-width="0.95" stroke-opacity="0.85">
+            <line x1="0" y1="0" x2="0" y2="-16" />
+            <line x1="0" y1="0" x2="13" y2="-9" />
+            <line x1="0" y1="0" x2="-13" y2="-9" />
+            <line x1="0" y1="0" x2="10" y2="11" />
+            <line x1="0" y1="0" x2="-10" y2="11" />
+          </g>
+          <g fill="#E8C082" stroke="none" fill-opacity="0.65">
+            <circle cx="0" cy="-16" r="1.9" />
+            <circle cx="13" cy="-9" r="1.9" />
+            <circle cx="-13" cy="-9" r="1.9" />
+            <circle cx="10" cy="11" r="1.9" />
+            <circle cx="-10" cy="11" r="1.9" />
+          </g>
+        </g>
+
+        <!-- Jasmine Blossom (Gold-Foil Etching) -->
+        <g id="jasmine-bloom" stroke="#E8C082">
+          <g fill="#E8C082" fill-opacity="0.05" stroke-width="1">
+            <ellipse rx="4.5" ry="12" transform="rotate(0) translate(0 -9)" />
+            <ellipse rx="4.5" ry="12" transform="rotate(72) translate(0 -9)" />
+            <ellipse rx="4.5" ry="12" transform="rotate(144) translate(0 -9)" />
+            <ellipse rx="4.5" ry="12" transform="rotate(216) translate(0 -9)" />
+            <ellipse rx="4.5" ry="12" transform="rotate(288) translate(0 -9)" />
+          </g>
+          <circle r="2.8" fill="#E8C082" fill-opacity="0.45" stroke="none" />
+        </g>
+
+        <!-- Single Drifting Engraved Petals (Rose, Marigold, Saffron Crocus, Tulip, Lily) -->
+        <path id="petal-rose" d="M0 -14 C10 -12 13 0 6 11 C1 15 -7 12 -9 4 C-11 -4 -7 -13 0 -14 Z" fill="#E8C082" fill-opacity="0.06" stroke="#E8C082" stroke-width="1" />
+        <path id="petal-marigold" d="M0 -14 C6 -11 8 -2 5 9 C2 14 -3 14 -5 9 C-8 -2 -6 -11 0 -14 Z" fill="#E8C082" fill-opacity="0.06" stroke="#E8C082" stroke-width="1" />
+        <path id="petal-saffron" d="M0 -15 C7 -9 8 2 0 14 C-8 2 -7 -9 0 -15 Z" fill="#E8C082" fill-opacity="0.05" stroke="#E8C082" stroke-width="1" />
+        <path id="petal-tulip" d="M0 -15 C9 -10 10 3 4 13 C0 15 -4 15 -7 10 C-10 2 -8 -10 0 -15 Z" fill="#E8C082" fill-opacity="0.06" stroke="#E8C082" stroke-width="1" />
+        <path id="petal-lily" d="M0 -16 C6 -8 6 6 0 15 C-6 6 -6 -8 0 -16 Z" fill="#E8C082" fill-opacity="0.05" stroke="#E8C082" stroke-width="1" />
+      </defs>
+
+      <!-- Left Heritage Etching: Kashmiri Chinar Leaf + Rose + Jasmine + Marigold + Petals -->
+      <use href="#chinar-leaf" transform="translate(76 146) rotate(-24) scale(1.22)" />
+      <use href="#rose-bloom" transform="translate(158 64) rotate(14) scale(1.04)" />
+      <use href="#jasmine-bloom" transform="translate(46 52) rotate(-12) scale(1.04)" />
+      <use href="#marigold-bloom" transform="translate(178 210) rotate(18) scale(0.82)" />
+      <use href="#petal-tulip" transform="translate(232 108) rotate(36)" />
+      <use href="#petal-saffron" transform="translate(112 222) rotate(-32)" />
+      <use href="#petal-lily" transform="translate(254 44) rotate(52)" />
+
+      <!-- Gentle Mid-Drift: Engraved Petals of Every Flower -->
+      <use href="#petal-rose" transform="translate(338 54) rotate(-22) scale(0.95)" />
+      <use href="#petal-marigold" transform="translate(402 214) rotate(44) scale(1.05)" />
+      <use href="#lily-bloom" transform="translate(468 42) rotate(16) scale(0.76)" />
+      <use href="#petal-saffron" transform="translate(534 220) rotate(-40) scale(0.95)" />
+      <use href="#chinar-leaf" transform="translate(604 218) rotate(22) scale(0.72)" />
+      <use href="#petal-tulip" transform="translate(668 48) rotate(28) scale(0.95)" />
+      <use href="#jasmine-bloom" transform="translate(744 214) rotate(20) scale(0.95)" />
+      <use href="#petal-rose" transform="translate(806 58) rotate(48) scale(0.95)" />
+      <use href="#petal-marigold" transform="translate(874 206) rotate(-28) scale(1.0)" />
+
+      <!-- Right Heritage Etching: Kashmiri Chinar Leaf + Lily + Marigold + Rose + Petals -->
+      <use href="#chinar-leaf" transform="translate(1118 134) rotate(22) scale(1.25)" />
+      <use href="#lily-bloom" transform="translate(1024 66) rotate(-18) scale(1.06)" />
+      <use href="#marigold-bloom" transform="translate(1038 202) rotate(-14) scale(0.98)" />
+      <use href="#rose-bloom" transform="translate(946 116) rotate(-20) scale(0.88)" />
+      <use href="#jasmine-bloom" transform="translate(1152 46) rotate(14) scale(1.0)" />
+      <use href="#petal-saffron" transform="translate(958 40) rotate(34)" />
+      <use href="#petal-tulip" transform="translate(1136 226) rotate(-38)" />
+      <use href="#petal-lily" transform="translate(908 188) rotate(26)" />
+    </svg>
+    <div class="footer-veil" aria-hidden="true"></div>
     <div class="container footer-inner">
-      <div>
-        <strong style="font-family: var(--brand-font); font-size: 2.55rem; font-weight: 400; letter-spacing: 0.02em; color: #FFFFFF;">Petal</strong>
-        <span style="margin-left: 10px;">&copy; 2026 &middot; Women-only flexible learning.</span>
-        <div style="margin-top: 5px;">
-          Contact: <a href="mailto:sheikhfaizariyaz1@gmail.com" style="color: var(--gold-light); font-weight: 600; text-decoration: underline;">sheikhfaizariyaz1@gmail.com</a>
+      <div class="footer-meta">
+        <div class="footer-brand-row">
+          <strong class="footer-brand">Petal</strong>
+          <span class="footer-tagline">Bismillah, and let&rsquo;s bloom together.</span>
+        </div>
+        <div class="footer-sub">&copy; 2026 Petal &middot; Women-only flexible learning</div>
+        <div class="footer-contact">
+          Contact: <a href="mailto:sheikhfaizariyaz1@gmail.com">sheikhfaizariyaz1@gmail.com</a>
         </div>
       </div>
-      <div class="footer-links" style="align-items: center;">
+      <div class="footer-links">
         <button type="button" data-page-link="home">Home</button>
         <button type="button" data-page-link="programs">Programs</button>
         <button type="button" data-page-link="book-club">Book Club</button>
