@@ -694,41 +694,33 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      perspective: 760px;
     }
     .bloom-svg {
-      width: 256px;
-      height: 256px;
+      width: 216px;
+      height: 216px;
       margin: 6px auto 14px;
       overflow: visible;
-      transform: rotateX(10deg);
-      transform-style: preserve-3d;
-      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .bloom-svg:hover {
-      transform: rotateX(4deg) scale(1.015);
     }
     .interactive-petal {
       cursor: pointer;
-      transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), filter 260ms ease;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), filter 220ms ease;
       transform-origin: 0px 0px;
       outline: none;
-      filter: drop-shadow(0 5px 7px rgba(61, 16, 32, 0.22));
     }
     .interactive-petal .petal-contour {
-      stroke: rgba(255, 255, 255, 0.42);
+      stroke: rgba(122, 69, 87, 0.34);
       stroke-width: 1;
       transition: stroke 220ms ease, stroke-width 220ms ease;
     }
     .interactive-petal:hover, .interactive-petal:focus-visible {
-      filter: drop-shadow(0 9px 12px rgba(61, 16, 32, 0.28)) brightness(1.04) saturate(1.07);
+      filter: drop-shadow(0 4px 10px rgba(92, 29, 50, 0.12)) brightness(0.98);
     }
     .interactive-petal.bloomed {
-      filter: drop-shadow(0 13px 16px rgba(61, 16, 32, 0.34)) saturate(1.1);
+      filter: drop-shadow(0 6px 12px rgba(92, 29, 50, 0.18));
     }
     .interactive-petal.bloomed .petal-contour {
-      stroke: rgba(255, 250, 240, 0.92);
-      stroke-width: 1.8;
+      stroke: var(--brand);
+      stroke-width: 1.7;
     }
     .mood-chips {
       display: flex;
@@ -1703,7 +1695,7 @@
       .hero-cta-row .btn, .dua-actions .btn { width: 100%; }
       .mode-switch { display: flex; width: 100%; border-radius: 18px; }
       .mode-btn { flex: 1; padding: 10px 10px; font-size: 0.82rem; }
-      .bloom-svg { width: min(230px, 68vw); height: min(230px, 68vw); }
+      .bloom-svg { width: min(200px, 58vw); height: min(200px, 58vw); }
       .season-opts, .quiz-options, .choice-grid { grid-template-columns: 1fr; }
       .teacher-card, .leader-card { grid-template-columns: 1fr; }
       .stage-row { grid-template-columns: 1fr; gap: 4px; }
@@ -1926,235 +1918,85 @@
             <div class="bloom-grid">
               <div class="flower-stage">
                 <div style="font-size: 0.86rem; font-weight: 600; color: var(--brand); margin-bottom: 4px; letter-spacing: 0.01em;">How is your heart feeling today?</div>
-                <svg class="bloom-svg" viewBox="-122 -122 244 244" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Interactive 3D six-petal botanical flower">
+                <svg class="bloom-svg" viewBox="-108 -108 216 216" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Interactive pressed botanical six-petal flower">
                   <defs>
-                    <!-- Soft 3D ambient floor shadow -->
-                    <radialGradient id="ambientFloorShadow" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#3D1020" stop-opacity="0.22"/>
-                      <stop offset="58%" stop-color="#4A1A2C" stop-opacity="0.09"/>
-                      <stop offset="100%" stop-color="#4A1A2C" stop-opacity="0"/>
-                    </radialGradient>
-
-                    <!-- True 3D directional radial petal gradients (sunlit top-left dome -> rich velvety body -> deep cupped throat) -->
-                    <radialGradient id="petalGrad0" cx="34%" cy="22%" r="82%" fx="30%" fy="18%">
-                      <stop offset="0%" stop-color="#FFE6EE"/>
-                      <stop offset="28%" stop-color="#F4A5BC"/>
-                      <stop offset="68%" stop-color="#D75F83"/>
-                      <stop offset="100%" stop-color="#8F2848"/>
-                    </radialGradient>
-                    <radialGradient id="petalGrad1" cx="34%" cy="22%" r="82%" fx="30%" fy="18%">
-                      <stop offset="0%" stop-color="#F4EEFF"/>
-                      <stop offset="28%" stop-color="#CBB5F2"/>
-                      <stop offset="68%" stop-color="#926DCC"/>
-                      <stop offset="100%" stop-color="#583791"/>
-                    </radialGradient>
-                    <radialGradient id="petalGrad2" cx="34%" cy="22%" r="82%" fx="30%" fy="18%">
-                      <stop offset="0%" stop-color="#FFF6D8"/>
-                      <stop offset="28%" stop-color="#F7D37A"/>
-                      <stop offset="68%" stop-color="#DF9E32"/>
-                      <stop offset="100%" stop-color="#9A5D0E"/>
-                    </radialGradient>
-                    <radialGradient id="petalGrad3" cx="34%" cy="22%" r="82%" fx="30%" fy="18%">
-                      <stop offset="0%" stop-color="#FFEAE2"/>
-                      <stop offset="28%" stop-color="#F7B09B"/>
-                      <stop offset="68%" stop-color="#DF735B"/>
-                      <stop offset="100%" stop-color="#993B2A"/>
-                    </radialGradient>
-                    <radialGradient id="petalGrad4" cx="34%" cy="22%" r="82%" fx="30%" fy="18%">
-                      <stop offset="0%" stop-color="#FCE8F7"/>
-                      <stop offset="28%" stop-color="#E3A3D3"/>
-                      <stop offset="68%" stop-color="#B55C9D"/>
-                      <stop offset="100%" stop-color="#702860"/>
-                    </radialGradient>
-                    <radialGradient id="petalGrad5" cx="34%" cy="22%" r="82%" fx="30%" fy="18%">
-                      <stop offset="0%" stop-color="#EAF2FF"/>
-                      <stop offset="28%" stop-color="#ADC5F2"/>
-                      <stop offset="68%" stop-color="#6B8DC9"/>
-                      <stop offset="100%" stop-color="#3C5A94"/>
-                    </radialGradient>
-
-                    <!-- 3D curved petal shading & specular light overlays -->
-                    <linearGradient id="petalShade3D" x1="-30" y1="-60" x2="30" y2="-45" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
-                      <stop offset="44%" stop-color="#FFFFFF" stop-opacity="0"/>
-                      <stop offset="76%" stop-color="#3D1020" stop-opacity="0.12"/>
-                      <stop offset="100%" stop-color="#3D1020" stop-opacity="0.26"/>
+                    <linearGradient id="petalGrad0" x1="0" y1="-88" x2="0" y2="-10" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FFFDFD" stop-opacity="0.92"/>
+                      <stop offset="100%" stop-color="#F2D7DF" stop-opacity="0.88"/>
                     </linearGradient>
-                    <radialGradient id="petalHighlight3D" cx="38%" cy="24%" r="64%">
-                      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.62"/>
-                      <stop offset="52%" stop-color="#FFFFFF" stop-opacity="0.18"/>
-                      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-                    </radialGradient>
-                    <linearGradient id="innerCupGrad" x1="0" y1="-62" x2="0" y2="-8" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.46"/>
-                      <stop offset="65%" stop-color="#FFF4F8" stop-opacity="0.16"/>
-                      <stop offset="100%" stop-color="#5C1D32" stop-opacity="0.2"/>
+                    <linearGradient id="petalGrad1" x1="0" y1="-88" x2="0" y2="-10" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FCF9FF" stop-opacity="0.92"/>
+                      <stop offset="100%" stop-color="#E2D7F2" stop-opacity="0.88"/>
                     </linearGradient>
-
-                    <!-- 3D split-lit botanical sepal leaf gradients -->
-                    <linearGradient id="sepalLight" x1="-12" y1="-90" x2="0" y2="-22" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#D5E3D8"/>
-                      <stop offset="100%" stop-color="#9EB8A7"/>
+                    <linearGradient id="petalGrad2" x1="0" y1="-88" x2="0" y2="-10" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FFFEFA" stop-opacity="0.92"/>
+                      <stop offset="100%" stop-color="#F2E5CE" stop-opacity="0.88"/>
                     </linearGradient>
-                    <linearGradient id="sepalDark" x1="12" y1="-90" x2="0" y2="-22" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#A8C0B0"/>
-                      <stop offset="100%" stop-color="#6F8A7B"/>
+                    <linearGradient id="petalGrad3" x1="0" y1="-88" x2="0" y2="-10" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FFFBF9" stop-opacity="0.92"/>
+                      <stop offset="100%" stop-color="#F2DCD5" stop-opacity="0.88"/>
                     </linearGradient>
-
-                    <!-- Curled inner crown petal & organic 3D golden pollen gradients -->
-                    <radialGradient id="crownPetalGrad" cx="35%" cy="25%" r="75%">
-                      <stop offset="0%" stop-color="#FFFDFB"/>
-                      <stop offset="58%" stop-color="#FCE8EE"/>
-                      <stop offset="100%" stop-color="#D89FB3"/>
+                    <linearGradient id="petalGrad4" x1="0" y1="-88" x2="0" y2="-10" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FDF9FC" stop-opacity="0.92"/>
+                      <stop offset="100%" stop-color="#EBD4E4" stop-opacity="0.88"/>
+                    </linearGradient>
+                    <linearGradient id="petalGrad5" x1="0" y1="-88" x2="0" y2="-10" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FAF9FE" stop-opacity="0.92"/>
+                      <stop offset="100%" stop-color="#DDDFF2" stop-opacity="0.88"/>
+                    </linearGradient>
+                    <radialGradient id="petalCenterSoft" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#FFFDF8"/>
+                      <stop offset="70%" stop-color="#F3E2C0" stop-opacity="0.72"/>
+                      <stop offset="100%" stop-color="#F3E2C0" stop-opacity="0"/>
                     </radialGradient>
-                    <radialGradient id="softFloralThroat" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#FFF5D4" stop-opacity="0.98"/>
-                      <stop offset="52%" stop-color="#F2C76E" stop-opacity="0.72"/>
-                      <stop offset="82%" stop-color="#D99B3B" stop-opacity="0.28"/>
-                      <stop offset="100%" stop-color="#D99B3B" stop-opacity="0"/>
-                    </radialGradient>
-                    <radialGradient id="pollenBead3D" cx="32%" cy="28%" r="70%">
-                      <stop offset="0%" stop-color="#FFFDF5"/>
-                      <stop offset="48%" stop-color="#F9D57B"/>
-                      <stop offset="100%" stop-color="#C88220"/>
-                    </radialGradient>
-                    <radialGradient id="pollenBeadSoft" cx="32%" cy="28%" r="70%">
-                      <stop offset="0%" stop-color="#FFFFFF"/>
-                      <stop offset="52%" stop-color="#FCE4A8"/>
-                      <stop offset="100%" stop-color="#D7993C"/>
-                    </radialGradient>
-                    <filter id="softCoreDrop" x="-40%" y="-40%" width="180%" height="180%">
-                      <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#5C1D32" flood-opacity="0.24"/>
-                    </filter>
                   </defs>
 
                   <g id="interactive-flower">
-                    <!-- 3D ambient shadow floating underneath the whole flower -->
-                    <ellipse cx="4" cy="14" rx="88" ry="82" fill="url(#ambientFloorShadow)" pointer-events="none"/>
-
-                    <!-- 3D split-lit curved sepal leaves behind the petals -->
-                    <g opacity="0.78" pointer-events="none" aria-hidden="true">
-                      <g transform="rotate(30)"><path d="M0 -22 C-11 -42 -13 -68 0 -90 L0 -22 Z" fill="url(#sepalLight)"/><path d="M0 -22 C11 -42 13 -68 0 -90 L0 -22 Z" fill="url(#sepalDark)"/></g>
-                      <g transform="rotate(90)"><path d="M0 -22 C-11 -42 -13 -68 0 -90 L0 -22 Z" fill="url(#sepalLight)"/><path d="M0 -22 C11 -42 13 -68 0 -90 L0 -22 Z" fill="url(#sepalDark)"/></g>
-                      <g transform="rotate(150)"><path d="M0 -22 C-11 -42 -13 -68 0 -90 L0 -22 Z" fill="url(#sepalLight)"/><path d="M0 -22 C11 -42 13 -68 0 -90 L0 -22 Z" fill="url(#sepalDark)"/></g>
-                      <g transform="rotate(210)"><path d="M0 -22 C-11 -42 -13 -68 0 -90 L0 -22 Z" fill="url(#sepalLight)"/><path d="M0 -22 C11 -42 13 -68 0 -90 L0 -22 Z" fill="url(#sepalDark)"/></g>
-                      <g transform="rotate(270)"><path d="M0 -22 C-11 -42 -13 -68 0 -90 L0 -22 Z" fill="url(#sepalLight)"/><path d="M0 -22 C11 -42 13 -68 0 -90 L0 -22 Z" fill="url(#sepalDark)"/></g>
-                      <g transform="rotate(330)"><path d="M0 -22 C-11 -42 -13 -68 0 -90 L0 -22 Z" fill="url(#sepalLight)"/><path d="M0 -22 C11 -42 13 -68 0 -90 L0 -22 Z" fill="url(#sepalDark)"/></g>
-                    </g>
-
-                    <!-- Six plush sculpted 3D interactive petals -->
-                    <g class="interactive-petal bloomed" data-petal="0" role="button" tabindex="0" aria-label="Praise and Gratitude petal" transform="rotate(0) translate(0 -9) scale(1.04)">
-                      <path class="petal-contour" d="M0 -8 C-17 -20 -38 -46 -32 -73 C-26 -90 -13 -96 0 -102 C13 -96 26 -90 32 -73 C38 -46 17 -20 0 -8 Z" fill="url(#petalGrad0)"/>
-                      <path d="M0 -8 C-17 -20 -38 -46 -32 -73 C-26 -90 -13 -96 0 -102 C13 -96 26 -90 32 -73 C38 -46 17 -20 0 -8 Z" fill="url(#petalShade3D)"/>
-                      <path d="M-2 -20 C-15 -34 -24 -54 -19 -73 C-15 -84 -7 -90 0 -93 C-3 -74 -2 -44 -2 -20 Z" fill="url(#petalHighlight3D)"/>
-                      <path d="M0 -12 C-10 -22 -19 -38 -15 -54 C-12 -64 -5 -69 0 -72 C5 -69 12 -64 15 -54 C19 -38 10 -22 0 -12 Z" fill="url(#innerCupGrad)"/>
-                      <path d="M0 -18 L0 -84 M0 -30 Q-10 -49 -15 -68 M0 -30 Q10 -49 15 -68" stroke="rgba(255,255,255,0.4)" stroke-width="0.85" stroke-linecap="round" fill="none"/>
+                    <!-- Option 1: Pressed Botanical Stationery six-petal flower -->
+                    <g class="interactive-petal bloomed" data-petal="0" role="button" tabindex="0" aria-label="Praise and Gratitude petal" transform="rotate(0) translate(0 -7) scale(1.03)">
+                      <path class="petal-contour" d="M0 -10 C-14 -24 -26 -50 -19 -74 C-13 -88 -5 -92 0 -92 C5 -92 13 -88 19 -74 C26 -50 14 -24 0 -10 Z" fill="url(#petalGrad0)"/>
+                      <path d="M0 -18 L0 -78 M0 -36 Q-8 -52 -10 -66 M0 -36 Q8 -52 10 -66" stroke="#7A4557" stroke-opacity="0.18" stroke-width="0.75" fill="none" stroke-linecap="round"/>
                     </g>
                     <g class="interactive-petal" data-petal="1" role="button" tabindex="0" aria-label="Mercy petal" transform="rotate(60)">
-                      <path class="petal-contour" d="M0 -8 C-17 -20 -38 -46 -32 -73 C-26 -90 -13 -96 0 -102 C13 -96 26 -90 32 -73 C38 -46 17 -20 0 -8 Z" fill="url(#petalGrad1)"/>
-                      <path d="M0 -8 C-17 -20 -38 -46 -32 -73 C-26 -90 -13 -96 0 -102 C13 -96 26 -90 32 -73 C38 -46 17 -20 0 -8 Z" fill="url(#petalShade3D)"/>
-                      <path d="M-2 -20 C-15 -34 -24 -54 -19 -73 C-15 -84 -7 -90 0 -93 C-3 -74 -2 -44 -2 -20 Z" fill="url(#petalHighlight3D)"/>
-                      <path d="M0 -12 C-10 -22 -19 -38 -15 -54 C-12 -64 -5 -69 0 -72 C5 -69 12 -64 15 -54 C19 -38 10 -22 0 -12 Z" fill="url(#innerCupGrad)"/>
-                      <path d="M0 -18 L0 -84 M0 -30 Q-10 -49 -15 -68 M0 -30 Q10 -49 15 -68" stroke="rgba(255,255,255,0.4)" stroke-width="0.85" stroke-linecap="round" fill="none"/>
+                      <path class="petal-contour" d="M0 -10 C-14 -24 -26 -50 -19 -74 C-13 -88 -5 -92 0 -92 C5 -92 13 -88 19 -74 C26 -50 14 -24 0 -10 Z" fill="url(#petalGrad1)"/>
+                      <path d="M0 -18 L0 -78 M0 -36 Q-8 -52 -10 -66 M0 -36 Q8 -52 10 -66" stroke="#7A4557" stroke-opacity="0.18" stroke-width="0.75" fill="none" stroke-linecap="round"/>
                     </g>
                     <g class="interactive-petal" data-petal="2" role="button" tabindex="0" aria-label="Hope petal" transform="rotate(120)">
-                      <path class="petal-contour" d="M0 -8 C-17 -20 -38 -46 -32 -73 C-26 -90 -13 -96 0 -102 C13 -96 26 -90 32 -73 C38 -46 17 -20 0 -8 Z" fill="url(#petalGrad2)"/>
-                      <path d="M0 -8 C-17 -20 -38 -46 -32 -73 C-26 -90 -13 -96 0 -102 C13 -96 26 -90 32 -73 C38 -46 17 -20 0 -8 Z" fill="url(#petalShade3D)"/>
-                      <path d="M-2 -20 C-15 -34 -24 -54 -19 -73 C-15 -84 -7 -90 0 -93 C-3 -74 -2 -44 -2 -20 Z" fill="url(#petalHighlight3D)"/>
-                      <path d="M0 -12 C-10 -22 -19 -38 -15 -54 C-12 -64 -5 -69 0 -72 C5 -69 12 -64 15 -54 C19 -38 10 -22 0 -12 Z" fill="url(#innerCupGrad)"/>
-                      <path d="M0 -18 L0 -84 M0 -30 Q-10 -49 -15 -68 M0 -30 Q10 -49 15 -68" stroke="rgba(255,255,255,0.4)" stroke-width="0.85" stroke-linecap="round" fill="none"/>
+                      <path class="petal-contour" d="M0 -10 C-14 -24 -26 -50 -19 -74 C-13 -88 -5 -92 0 -92 C5 -92 13 -88 19 -74 C26 -50 14 -24 0 -10 Z" fill="url(#petalGrad2)"/>
+                      <path d="M0 -18 L0 -78 M0 -36 Q-8 -52 -10 -66 M0 -36 Q8 -52 10 -66" stroke="#7A4557" stroke-opacity="0.18" stroke-width="0.75" fill="none" stroke-linecap="round"/>
                     </g>
                     <g class="interactive-petal" data-petal="3" role="button" tabindex="0" aria-label="Motivation petal" transform="rotate(180)">
-                      <path class="petal-contour" d="M0 -8 C-17 -20 -38 -46 -32 -73 C-26 -90 -13 -96 0 -102 C13 -96 26 -90 32 -73 C38 -46 17 -20 0 -8 Z" fill="url(#petalGrad3)"/>
-                      <path d="M0 -8 C-17 -20 -38 -46 -32 -73 C-26 -90 -13 -96 0 -102 C13 -96 26 -90 32 -73 C38 -46 17 -20 0 -8 Z" fill="url(#petalShade3D)"/>
-                      <path d="M-2 -20 C-15 -34 -24 -54 -19 -73 C-15 -84 -7 -90 0 -93 C-3 -74 -2 -44 -2 -20 Z" fill="url(#petalHighlight3D)"/>
-                      <path d="M0 -12 C-10 -22 -19 -38 -15 -54 C-12 -64 -5 -69 0 -72 C5 -69 12 -64 15 -54 C19 -38 10 -22 0 -12 Z" fill="url(#innerCupGrad)"/>
-                      <path d="M0 -18 L0 -84 M0 -30 Q-10 -49 -15 -68 M0 -30 Q10 -49 15 -68" stroke="rgba(255,255,255,0.4)" stroke-width="0.85" stroke-linecap="round" fill="none"/>
+                      <path class="petal-contour" d="M0 -10 C-14 -24 -26 -50 -19 -74 C-13 -88 -5 -92 0 -92 C5 -92 13 -88 19 -74 C26 -50 14 -24 0 -10 Z" fill="url(#petalGrad3)"/>
+                      <path d="M0 -18 L0 -78 M0 -36 Q-8 -52 -10 -66 M0 -36 Q8 -52 10 -66" stroke="#7A4557" stroke-opacity="0.18" stroke-width="0.75" fill="none" stroke-linecap="round"/>
                     </g>
                     <g class="interactive-petal" data-petal="4" role="button" tabindex="0" aria-label="Guidance petal" transform="rotate(240)">
-                      <path class="petal-contour" d="M0 -8 C-17 -20 -38 -46 -32 -73 C-26 -90 -13 -96 0 -102 C13 -96 26 -90 32 -73 C38 -46 17 -20 0 -8 Z" fill="url(#petalGrad4)"/>
-                      <path d="M0 -8 C-17 -20 -38 -46 -32 -73 C-26 -90 -13 -96 0 -102 C13 -96 26 -90 32 -73 C38 -46 17 -20 0 -8 Z" fill="url(#petalShade3D)"/>
-                      <path d="M-2 -20 C-15 -34 -24 -54 -19 -73 C-15 -84 -7 -90 0 -93 C-3 -74 -2 -44 -2 -20 Z" fill="url(#petalHighlight3D)"/>
-                      <path d="M0 -12 C-10 -22 -19 -38 -15 -54 C-12 -64 -5 -69 0 -72 C5 -69 12 -64 15 -54 C19 -38 10 -22 0 -12 Z" fill="url(#innerCupGrad)"/>
-                      <path d="M0 -18 L0 -84 M0 -30 Q-10 -49 -15 -68 M0 -30 Q10 -49 15 -68" stroke="rgba(255,255,255,0.4)" stroke-width="0.85" stroke-linecap="round" fill="none"/>
+                      <path class="petal-contour" d="M0 -10 C-14 -24 -26 -50 -19 -74 C-13 -88 -5 -92 0 -92 C5 -92 13 -88 19 -74 C26 -50 14 -24 0 -10 Z" fill="url(#petalGrad4)"/>
+                      <path d="M0 -18 L0 -78 M0 -36 Q-8 -52 -10 -66 M0 -36 Q8 -52 10 -66" stroke="#7A4557" stroke-opacity="0.18" stroke-width="0.75" fill="none" stroke-linecap="round"/>
                     </g>
                     <g class="interactive-petal" data-petal="5" role="button" tabindex="0" aria-label="Sisterhood petal" transform="rotate(300)">
-                      <path class="petal-contour" d="M0 -8 C-17 -20 -38 -46 -32 -73 C-26 -90 -13 -96 0 -102 C13 -96 26 -90 32 -73 C38 -46 17 -20 0 -8 Z" fill="url(#petalGrad5)"/>
-                      <path d="M0 -8 C-17 -20 -38 -46 -32 -73 C-26 -90 -13 -96 0 -102 C13 -96 26 -90 32 -73 C38 -46 17 -20 0 -8 Z" fill="url(#petalShade3D)"/>
-                      <path d="M-2 -20 C-15 -34 -24 -54 -19 -73 C-15 -84 -7 -90 0 -93 C-3 -74 -2 -44 -2 -20 Z" fill="url(#petalHighlight3D)"/>
-                      <path d="M0 -12 C-10 -22 -19 -38 -15 -54 C-12 -64 -5 -69 0 -72 C5 -69 12 -64 15 -54 C19 -38 10 -22 0 -12 Z" fill="url(#innerCupGrad)"/>
-                      <path d="M0 -18 L0 -84 M0 -30 Q-10 -49 -15 -68 M0 -30 Q10 -49 15 -68" stroke="rgba(255,255,255,0.4)" stroke-width="0.85" stroke-linecap="round" fill="none"/>
+                      <path class="petal-contour" d="M0 -10 C-14 -24 -26 -50 -19 -74 C-13 -88 -5 -92 0 -92 C5 -92 13 -88 19 -74 C26 -50 14 -24 0 -10 Z" fill="url(#petalGrad5)"/>
+                      <path d="M0 -18 L0 -78 M0 -36 Q-8 -52 -10 -66 M0 -36 Q8 -52 10 -66" stroke="#7A4557" stroke-opacity="0.18" stroke-width="0.75" fill="none" stroke-linecap="round"/>
                     </g>
 
-                    <!-- Organic 3D inner cupped baby petals & soft golden pollen tuft (natural floral heart) -->
-                    <g pointer-events="none" aria-hidden="true" filter="url(#softCoreDrop)">
-                      <!-- Soft curled pearlescent inner petals cupping the center -->
-                      <g opacity="0.92">
-                        <path d="M0 -5 C-7 -10 -12 -20 -9 -28 C-6 -34 -2 -36 0 -37 C2 -36 6 -34 9 -28 C12 -20 7 -10 0 -5 Z" fill="url(#crownPetalGrad)" transform="rotate(30)"/>
-                        <path d="M0 -5 C-7 -10 -12 -20 -9 -28 C-6 -34 -2 -36 0 -37 C2 -36 6 -34 9 -28 C12 -20 7 -10 0 -5 Z" fill="url(#crownPetalGrad)" transform="rotate(90)"/>
-                        <path d="M0 -5 C-7 -10 -12 -20 -9 -28 C-6 -34 -2 -36 0 -37 C2 -36 6 -34 9 -28 C12 -20 7 -10 0 -5 Z" fill="url(#crownPetalGrad)" transform="rotate(150)"/>
-                        <path d="M0 -5 C-7 -10 -12 -20 -9 -28 C-6 -34 -2 -36 0 -37 C2 -36 6 -34 9 -28 C12 -20 7 -10 0 -5 Z" fill="url(#crownPetalGrad)" transform="rotate(210)"/>
-                        <path d="M0 -5 C-7 -10 -12 -20 -9 -28 C-6 -34 -2 -36 0 -37 C2 -36 6 -34 9 -28 C12 -20 7 -10 0 -5 Z" fill="url(#crownPetalGrad)" transform="rotate(270)"/>
-                        <path d="M0 -5 C-7 -10 -12 -20 -9 -28 C-6 -34 -2 -36 0 -37 C2 -36 6 -34 9 -28 C12 -20 7 -10 0 -5 Z" fill="url(#crownPetalGrad)" transform="rotate(330)"/>
-                      </g>
-
-                      <!-- Warm sunlit floral throat glow -->
-                      <circle cx="0" cy="0" r="26" fill="url(#softFloralThroat)"/>
-
-                      <!-- Fine radiating golden stamen filaments -->
-                      <g stroke="#D99B3B" stroke-width="0.95" stroke-linecap="round" opacity="0.88">
-                        <line x1="0" y1="0" x2="0" y2="-21"/>
-                        <line x1="0" y1="0" x2="11" y2="-18"/>
-                        <line x1="0" y1="0" x2="19" y2="-9"/>
-                        <line x1="0" y1="0" x2="20" y2="3"/>
-                        <line x1="0" y1="0" x2="15" y2="14"/>
-                        <line x1="0" y1="0" x2="5" y2="20"/>
-                        <line x1="0" y1="0" x2="-7" y2="19"/>
-                        <line x1="0" y1="0" x2="-17" y2="12"/>
-                        <line x1="0" y1="0" x2="-20" y2="0"/>
-                        <line x1="0" y1="0" x2="-17" y2="-11"/>
-                        <line x1="0" y1="0" x2="-9" y2="-18"/>
-                      </g>
-
-                      <!-- Natural organic cluster of 3D golden & cream pollen beads -->
-                      <circle cx="0" cy="-21.5" r="2.2" fill="url(#pollenBead3D)"/>
-                      <circle cx="11.5" cy="-18.5" r="2.0" fill="url(#pollenBeadSoft)"/>
-                      <circle cx="19.5" cy="-9.5" r="2.2" fill="url(#pollenBead3D)"/>
-                      <circle cx="20.5" cy="3.2" r="2.0" fill="url(#pollenBeadSoft)"/>
-                      <circle cx="15.5" cy="14.5" r="2.2" fill="url(#pollenBead3D)"/>
-                      <circle cx="5.2" cy="20.5" r="2.0" fill="url(#pollenBeadSoft)"/>
-                      <circle cx="-7.2" cy="19.5" r="2.2" fill="url(#pollenBead3D)"/>
-                      <circle cx="-17.5" cy="12.2" r="2.0" fill="url(#pollenBeadSoft)"/>
-                      <circle cx="-20.5" cy="0" r="2.2" fill="url(#pollenBead3D)"/>
-                      <circle cx="-17.5" cy="-11.5" r="2.0" fill="url(#pollenBeadSoft)"/>
-                      <circle cx="-9.2" cy="-18.5" r="2.2" fill="url(#pollenBead3D)"/>
-
-                      <circle cx="-4" cy="-11" r="2.5" fill="url(#pollenBeadSoft)"/>
-                      <circle cx="6" cy="-10" r="2.6" fill="url(#pollenBead3D)"/>
-                      <circle cx="12" cy="-2" r="2.5" fill="url(#pollenBeadSoft)"/>
-                      <circle cx="10" cy="7" r="2.6" fill="url(#pollenBead3D)"/>
-                      <circle cx="2" cy="12" r="2.5" fill="url(#pollenBeadSoft)"/>
-                      <circle cx="-8" cy="10" r="2.6" fill="url(#pollenBead3D)"/>
-                      <circle cx="-12" cy="2" r="2.5" fill="url(#pollenBeadSoft)"/>
-                      <circle cx="-10" cy="-6" r="2.4" fill="url(#pollenBead3D)"/>
-
-                      <circle cx="-3.5" cy="-3.5" r="3.1" fill="url(#pollenBeadSoft)"/>
-                      <circle cx="4.2" cy="-3.2" r="3.0" fill="url(#pollenBead3D)"/>
-                      <circle cx="5.4" cy="3.6" r="2.9" fill="url(#pollenBeadSoft)"/>
-                      <circle cx="-2.2" cy="4.8" r="3.1" fill="url(#pollenBead3D)"/>
-                      <circle cx="-5.8" cy="1.2" r="2.7" fill="url(#pollenBeadSoft)"/>
-                      <circle cx="0.6" cy="0.4" r="3.2" fill="url(#pollenBeadSoft)"/>
+                    <!-- Whisper-minimal champagne glow & delicate gold pinpoints -->
+                    <g pointer-events="none" aria-hidden="true">
+                      <circle cx="0" cy="0" r="15" fill="url(#petalCenterSoft)"/>
+                      <circle cx="0" cy="-6" r="1.4" fill="#C99648"/>
+                      <circle cx="5.7" cy="-1.9" r="1.4" fill="#D9B06C"/>
+                      <circle cx="3.5" cy="4.9" r="1.4" fill="#C99648"/>
+                      <circle cx="-3.5" cy="4.9" r="1.4" fill="#D9B06C"/>
+                      <circle cx="-5.7" cy="-1.9" r="1.4" fill="#C99648"/>
                     </g>
                   </g>
                 </svg>
 
                 <div class="mood-chips" id="mood-chips">
-                  <button type="button" class="mood-chip active" data-petal="0"><span class="mood-dot" style="background:#D75F83;"></span>Praise &amp; Gratitude</button>
-                  <button type="button" class="mood-chip" data-petal="1"><span class="mood-dot" style="background:#926DCC;"></span>Mercy</button>
-                  <button type="button" class="mood-chip" data-petal="2"><span class="mood-dot" style="background:#DF9E32;"></span>Hope</button>
-                  <button type="button" class="mood-chip" data-petal="3"><span class="mood-dot" style="background:#DF735B;"></span>Motivation</button>
-                  <button type="button" class="mood-chip" data-petal="4"><span class="mood-dot" style="background:#B55C9D;"></span>Guidance</button>
-                  <button type="button" class="mood-chip" data-petal="5"><span class="mood-dot" style="background:#6B8DC9;"></span>Sisterhood</button>
+                  <button type="button" class="mood-chip active" data-petal="0"><span class="mood-dot" style="background:#F2D7DF;"></span>Praise &amp; Gratitude</button>
+                  <button type="button" class="mood-chip" data-petal="1"><span class="mood-dot" style="background:#E2D7F2;"></span>Mercy</button>
+                  <button type="button" class="mood-chip" data-petal="2"><span class="mood-dot" style="background:#F2E5CE;"></span>Hope</button>
+                  <button type="button" class="mood-chip" data-petal="3"><span class="mood-dot" style="background:#F2DCD5;"></span>Motivation</button>
+                  <button type="button" class="mood-chip" data-petal="4"><span class="mood-dot" style="background:#EBD4E4;"></span>Guidance</button>
+                  <button type="button" class="mood-chip" data-petal="5"><span class="mood-dot" style="background:#DDDFF2;"></span>Sisterhood</button>
                 </div>
               </div>
 
@@ -3336,7 +3178,7 @@
           const isCurrent = i === idx;
           p.classList.toggle('bloomed', isCurrent);
           p.setAttribute('aria-pressed', String(isCurrent));
-          p.setAttribute('transform', isCurrent ? 'rotate(' + angle + ') translate(0 -9) scale(1.04)' : 'rotate(' + angle + ')');
+          p.setAttribute('transform', isCurrent ? 'rotate(' + angle + ') translate(0 -7) scale(1.03)' : 'rotate(' + angle + ')');
         });
         moodChips.forEach((c, i) => c.classList.toggle('active', i === idx));
         duaSource.textContent = item.mood + ' · ' + verse.ref;
